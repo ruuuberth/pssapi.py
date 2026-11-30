@@ -5,7 +5,7 @@ name: Python application
 
 on:
   pull_request:
-    branches: ["main", "develop", "release/*", "hotfix/*"]
+    branches: ["main", "develop", "release/*", "hotfix/*", "bump/*"]
   push:
     branches: ["main", "develop"]
 
