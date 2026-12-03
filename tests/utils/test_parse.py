@@ -162,3 +162,19 @@ def test_pss_str():
     assert _parse.pss_str("none") is None
     assert _parse.pss_str("NONE") is None
     assert _parse.pss_str("None") is None
+
+
+def test_pss_str_list():
+    assert _parse.pss_str_list(None) == []
+    assert _parse.pss_str_list("") == []
+    assert _parse.pss_str_list(",") == []
+
+    assert _parse.pss_str_list("1,2,3") == ["1", "2", "3"]
+    assert _parse.pss_str_list(" 1 , 2 , 3 ") == ["1", "2", "3"]  # values are stripped
+    assert _parse.pss_str_list("1,2,3,") == ["1", "2", "3"]  # empty items are ignored
+    assert _parse.pss_str_list(",1,2,3") == ["1", "2", "3"]
+
+    assert _parse.pss_str_list("1;2;3", ";") == ["1", "2", "3"]
+
+    assert _parse.pss_str_list(None, default=["A"]) == ["A"]
+    assert _parse.pss_str_list("", default=["A"]) == ["A"]

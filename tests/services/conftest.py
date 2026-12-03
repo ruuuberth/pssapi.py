@@ -24,7 +24,10 @@ def access_token() -> str:
 
 @pytest.fixture(scope="session")
 def checksum_key() -> str:
-    return os.environ.get("PSS_DEVICE_LOGIN_17_CHECKSUM_KEY")
+    checksum_key = os.environ.get("PSS_DEVICE_LOGIN_17_CHECKSUM_KEY")
+    if not checksum_key:
+        pytest.skip("PSS_DEVICE_LOGIN_17_CHECKSUM_KEY is not set; skipping tests that require a checksum key")
+    return checksum_key
 
 
 @pytest.fixture(scope="session")
